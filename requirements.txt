@@ -1,0 +1,7 @@
+moexalgo[dataframe]==2.5.12
+duckdb==1.4.1
+pandas>=2.2,<3.0
+python-dotenv==1.2.3
+tqdm==4.70.1
+dask[dataframe]
+pyarrow
