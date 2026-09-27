@@ -25,11 +25,12 @@ from __future__ import annotations
 # ======================================================================
 
 import argparse
+import logging
 import os
 import re
 import sys
 import time
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 import duckdb
@@ -46,6 +47,8 @@ from tqdm import tqdm
 PROJECT_DIR = Path(__file__).resolve().parent
 DEFAULT_CONFIG = PROJECT_DIR / "tickers.csv"
 DEFAULT_DATA_DIR = PROJECT_DIR / "data"
+DEFAULT_LOG_PATH = PROJECT_DIR / "download.log"
+LOGGER_NAME = "supercandles"
 
 # Три набора метрик SuperCandles. Имена совпадают с именами методов
 # объекта moexalgo.Ticker (Ticker(...).tradestats(...) и т.д.).
@@ -237,6 +240,41 @@ def build_timestamp_series(frame: pd.DataFrame) -> pd.Series:
     )
 
 
+def setup_logger(log_path: Path | None = None) -> logging.Logger:
+    """Создаёт логгер для замера времени загрузки, пишущий только в файл.
+
+    Лог предназначен исключительно для файла download.log — в консоль
+    ничего не выводится (propagate=False, обработчик только файловый).
+    Повторный вызов не добавляет второй FileHandler.
+    """
+    logger = logging.getLogger(LOGGER_NAME)
+    logger.setLevel(logging.INFO)
+    logger.propagate = False
+
+    if not logger.handlers:
+        handler = logging.FileHandler(
+            log_path or DEFAULT_LOG_PATH, mode="a", encoding="utf-8"
+        )
+        handler.setFormatter(logging.Formatter("%(message)s"))
+        logger.addHandler(handler)
+
+    return logger
+
+
+def log_line(logger: logging.Logger, *fields: str) -> None:
+    """Пишет одну строку лога с текущей меткой времени и полями через ' | '."""
+    timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    logger.info(" | ".join((timestamp, *fields)))
+
+
+def format_duration(seconds: float) -> str:
+    """Форматирует длительность в секундах как ЧЧ:ММ:СС."""
+    total_seconds = int(round(seconds))
+    hours, remainder = divmod(total_seconds, 3600)
+    minutes, secs = divmod(remainder, 60)
+    return f"{hours:02d}:{minutes:02d}:{secs:02d}"
+
+
 # ======================================================================
 # РАБОТА С API
 # ======================================================================
@@ -247,10 +285,21 @@ def fetch_dataset(
     chunk_start: date,
     chunk_end: date,
     retries: int,
+    logger: logging.Logger | None = None,
+    ticker: str | None = None,
 ) -> pd.DataFrame:
-    """Запрашивает один чанк одного набора SuperCandles с ретраями."""
+    """Запрашивает один чанк одного набора SuperCandles с ретраями.
+
+    Успешные запросы НЕ логируются построчно (иначе на 46 тикеров за
+    несколько лет лог разрастётся до десятков тысяч строк) — логируется
+    только окончательная неудача после исчерпания всех попыток (FAIL).
+    logger и ticker опциональны: при вызове из бинарного поиска первой
+    даты (first_available_date) они не передаются, и логирование FAIL
+    там не выполняется.
+    """
     method = getattr(instrument, dataset_name)
     frame = None
+
     for attempt in range(1, retries + 1):
         try:
             frame = method(
@@ -258,8 +307,18 @@ def fetch_dataset(
                 end=chunk_end.isoformat(),
             )
             break
-        except Exception:
+        except Exception as error:
             if attempt == retries:
+                if logger is not None:
+                    log_line(
+                        logger,
+                        "FAIL",
+                        ticker,
+                        dataset_name,
+                        f"попытка {attempt}/{retries}",
+                        "0 строк",
+                        f"ошибка: {error}",
+                    )
                 raise
             time.sleep(2 ** (attempt - 1))
 
@@ -404,10 +463,13 @@ def download_ticker(
     chunk_days: int,
     retries: int,
     instrument: object,
+    logger: logging.Logger,
 ) -> int:
     """Загружает один набор SuperCandles для одного тикера, дописывая только
     новые строки (идемпотентно относительно уже сохранённых данных).
     """
+    dataset_started_perf = time.monotonic()
+
     last_ts = last_saved_timestamp(dataset_name, ticker, data_dir)
     current_start = start_date
 
@@ -416,29 +478,33 @@ def download_ticker(
     if last_ts is not None:
         current_start = max(current_start, last_ts.date())
 
-    if current_start > end_date:
-        return 0
-
-    periods = chunk_date_range(current_start, end_date, chunk_days)
     added_total = 0
-    progress = tqdm(periods, desc=f"{ticker}/{dataset_name}", unit=" чанк", leave=False)
 
-    for chunk_start, chunk_end in progress:
-        frame = fetch_dataset(instrument, dataset_name, chunk_start, chunk_end, retries)
-        if frame.empty:
-            continue
+    if current_start <= end_date:
+        periods = chunk_date_range(current_start, end_date, chunk_days)
+        progress = tqdm(periods, desc=f"{ticker}/{dataset_name}", unit=" чанк", leave=True)
 
-        frame = prepare_frame(frame, ticker, dataset_name)
+        for chunk_start, chunk_end in progress:
+            frame = fetch_dataset(
+                instrument, dataset_name, chunk_start, chunk_end, retries, logger, ticker
+            )
+            if frame.empty:
+                continue
 
-        if last_ts is not None:
-            frame = frame.loc[build_timestamp_series(frame) > last_ts]
-        if frame.empty:
-            continue
+            frame = prepare_frame(frame, ticker, dataset_name)
 
-        write_partitioned(frame, data_dir)
-        added_total += len(frame)
-        last_ts = build_timestamp_series(frame).max()
-        progress.set_postfix(added=added_total)
+            if last_ts is not None:
+                frame = frame.loc[build_timestamp_series(frame) > last_ts]
+            if frame.empty:
+                continue
+
+            write_partitioned(frame, data_dir)
+            added_total += len(frame)
+            last_ts = build_timestamp_series(frame).max()
+            progress.set_postfix(added=added_total)
+
+    duration = time.monotonic() - dataset_started_perf
+    log_line(logger, "DONE", ticker, dataset_name, f"{added_total} строк", f"{duration:.2f} сек")
 
     return added_total
 
@@ -469,6 +535,8 @@ def main() -> int:
     if args.retries < 1:
         raise ValueError("--retries должен быть не меньше 1")
 
+    overall_started_perf = time.monotonic()
+
     end_date = validate_iso_date(args.end, "--end")
     data_dir = args.data_dir.expanduser().resolve()
     datasets = DATASETS if args.dataset == "all" else (args.dataset,)
@@ -485,12 +553,18 @@ def main() -> int:
     tickers_start = resolve_tickers(args)
     data_dir.mkdir(parents=True, exist_ok=True)
 
-    print(f"Конечная дата: {end_date}")
-    print(f"Каталог хранилища: {data_dir}")
-    print(f"Наборы данных: {', '.join(datasets)}")
-    print(f"Тикеров к загрузке: {len(tickers_start)}")
+    logger = setup_logger()
+
+    log_line(
+        logger,
+        "СТАРТ",
+        f"конец={end_date}",
+        f"тикеров={len(tickers_start)}",
+        f"наборы={','.join(datasets)}",
+    )
 
     failures: list[tuple[str, str]] = []
+    total_rows = 0
 
     for ticker, explicit_start in tickers_start.items():
         try:
@@ -498,18 +572,16 @@ def main() -> int:
             for dataset_name in datasets:
                 start_date = explicit_start
                 if start_date is None:
-                    print(f"{ticker}/{dataset_name}: определяю первую доступную дату...")
                     discovered = first_available_date(
                         instrument, dataset_name, end_date, args.retries, args.chunk_days
                     )
                     if discovered is None:
-                        print(
-                            f"{ticker}/{dataset_name}: исторические данные не найдены, "
-                            "пропускаю"
-                        )
+                        log_line(logger, "DISCOVER", ticker, dataset_name, "данные не найдены")
                         continue
                     start_date = discovered
-                    print(f"{ticker}/{dataset_name}: первая доступная дата {start_date}")
+                    log_line(
+                        logger, "DISCOVER", ticker, dataset_name, f"первая дата = {start_date}"
+                    )
 
                 added = download_ticker(
                     ticker=ticker,
@@ -520,19 +592,37 @@ def main() -> int:
                     chunk_days=args.chunk_days,
                     retries=args.retries,
                     instrument=instrument,
+                    logger=logger,
                 )
-                print(f"{ticker}/{dataset_name}: добавлено строк {added}")
+                total_rows += added
         except Exception as error:
             failures.append((ticker, str(error)))
-            print(f"{ticker}: ОШИБКА: {error}", file=sys.stderr)
+            logger.error(f"{ticker}: ОШИБКА: {error}")
+
+    elapsed = format_duration(time.monotonic() - overall_started_perf)
 
     if failures:
-        print("\nОшибки загрузки:", file=sys.stderr)
+        logger.error("Ошибки загрузки:")
         for ticker, message in failures:
-            print(f"  {ticker}: {message}", file=sys.stderr)
+            logger.error(f"  {ticker}: {message}")
+        log_line(
+            logger,
+            "ФИНИШ",
+            f"ошибок={len(failures)}",
+            f"тикеров={len(tickers_start)}",
+            f"строк={total_rows}",
+            f"время={elapsed}",
+        )
         return 1
 
-    print("Загрузка завершена успешно.")
+    log_line(
+        logger,
+        "ФИНИШ",
+        "успешно",
+        f"тикеров={len(tickers_start)}",
+        f"строк={total_rows}",
+        f"время={elapsed}",
+    )
     return 0
 
 
