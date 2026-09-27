@@ -10,7 +10,7 @@
 
 Все три набора имеют фиксированный интервал агрегации 5 минут и НЕ мержатся
 в загрузчике — только по отдельности сохраняются на диск. Мерж (по ключам
-secid, tradedate, tradetime) делается позже, при анализе в Jupyter, через
+ticker, tradedate, tradetime) делается позже, при анализе в Jupyter, через
 DuckDB/SQL JOIN.
 
 Хранилище: Parquet с Hive-партиционированием по (dataset, year, month),
@@ -272,8 +272,8 @@ def prepare_frame(frame: pd.DataFrame, ticker: str, dataset_name: str) -> pd.Dat
     """Приводит сырой ответ API к виду, готовому для записи в Parquet."""
     frame = frame.copy()
 
-    if "secid" not in frame.columns:
-        frame["secid"] = ticker
+    if "ticker" not in frame.columns:
+        frame["ticker"] = ticker
     if "tradedate" not in frame.columns or "tradetime" not in frame.columns:
         raise RuntimeError(
             f"Неожиданный формат ответа API для {dataset_name}: "
@@ -290,7 +290,7 @@ def prepare_frame(frame: pd.DataFrame, ticker: str, dataset_name: str) -> pd.Dat
     frame["month"] = timestamp.dt.month
 
     frame = (
-        frame.drop_duplicates(subset=["secid", "tradedate", "tradetime"])
+        frame.drop_duplicates(subset=["ticker", "tradedate", "tradetime"])
         .sort_values(["tradedate", "tradetime"])
         .reset_index(drop=True)
     )
@@ -356,7 +356,7 @@ def last_saved_timestamp(
     try:
         row = con.execute(
             "SELECT max(CAST(tradedate AS VARCHAR) || ' ' || CAST(tradetime AS VARCHAR)) "
-            f"FROM read_parquet('{pattern}', hive_partitioning=1) WHERE secid = ?",
+            f"FROM read_parquet('{pattern}', hive_partitioning=1) WHERE ticker = ?",
             [ticker],
         ).fetchone()
     except duckdb.Error:
