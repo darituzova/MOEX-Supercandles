@@ -1,0 +1,458 @@
+2026-09-27 18:06:56 | СТАРТ | конец=2026-09-27 | тикеров=44 | наборы=tradestats,orderstats,obstats
+2026-09-27 18:07:06 | DISCOVER | AFKS | tradestats | первая дата = 2020-01-03
+2026-09-27 18:17:25 | DONE | AFKS | tradestats | 287342 строк | 619.06 сек
+2026-09-27 18:17:33 | DISCOVER | AFKS | orderstats | первая дата = 2020-01-03
+2026-09-27 18:28:26 | DONE | AFKS | orderstats | 288555 строк | 653.64 сек
+2026-09-27 18:28:34 | DISCOVER | AFKS | obstats | первая дата = 2020-01-03
+2026-09-27 18:38:32 | DONE | AFKS | obstats | 287072 строк | 598.11 сек
+2026-09-27 18:38:39 | DISCOVER | AFLT | tradestats | первая дата = 2020-01-03
+2026-09-27 18:48:47 | DONE | AFLT | tradestats | 289417 строк | 608.58 сек
+2026-09-27 18:48:55 | DISCOVER | AFLT | orderstats | первая дата = 2020-01-03
+2026-09-27 18:59:22 | DONE | AFLT | orderstats | 290119 строк | 627.06 сек
+2026-09-27 18:59:29 | DISCOVER | AFLT | obstats | первая дата = 2020-01-03
+2026-09-27 19:09:35 | DONE | AFLT | obstats | 288633 строк | 606.12 сек
+2026-09-27 19:09:44 | DISCOVER | ALRS | tradestats | первая дата = 2020-01-03
+2026-09-27 19:20:16 | DONE | ALRS | tradestats | 289419 строк | 632.58 сек
+2026-09-27 19:20:25 | DISCOVER | ALRS | orderstats | первая дата = 2020-01-03
+2026-09-27 19:31:11 | DONE | ALRS | orderstats | 290157 строк | 645.97 сек
+2026-09-27 19:31:18 | DISCOVER | ALRS | obstats | первая дата = 2020-01-03
+2026-09-27 19:41:49 | DONE | ALRS | obstats | 288669 строк | 630.81 сек
+2026-09-27 19:41:56 | DISCOVER | BSPB | tradestats | первая дата = 2020-01-03
+2026-09-27 19:51:58 | DONE | BSPB | tradestats | 243909 строк | 601.95 сек
+2026-09-27 19:52:05 | DISCOVER | BSPB | orderstats | первая дата = 2020-01-03
+2026-09-27 20:02:06 | DONE | BSPB | orderstats | 246378 строк | 601.31 сек
+2026-09-27 20:02:15 | DISCOVER | BSPB | obstats | первая дата = 2020-01-03
+2026-09-27 20:12:23 | DONE | BSPB | obstats | 244796 строк | 607.67 сек
+2026-09-27 20:12:32 | DISCOVER | CBOM | tradestats | первая дата = 2020-01-03
+2026-09-27 20:22:42 | DONE | CBOM | tradestats | 272067 строк | 610.27 сек
+2026-09-27 20:22:49 | DISCOVER | CBOM | orderstats | первая дата = 2020-01-03
+2026-09-27 20:33:16 | DONE | CBOM | orderstats | 288460 строк | 627.03 сек
+2026-09-27 20:33:23 | DISCOVER | CBOM | obstats | первая дата = 2020-01-03
+2026-09-27 20:43:17 | DONE | CBOM | obstats | 287073 строк | 594.42 сек
+2026-09-27 20:43:25 | DISCOVER | CHMF | tradestats | первая дата = 2020-01-03
+2026-09-27 20:53:16 | DONE | CHMF | tradestats | 289312 строк | 591.17 сек
+2026-09-27 20:53:25 | DISCOVER | CHMF | orderstats | первая дата = 2020-01-03
+2026-09-27 21:04:11 | DONE | CHMF | orderstats | 290153 строк | 645.59 сек
+2026-09-27 21:04:19 | DISCOVER | CHMF | obstats | первая дата = 2020-01-03
+2026-09-27 21:14:11 | DONE | CHMF | obstats | 288669 строк | 591.92 сек
+2026-09-27 21:14:18 | DISCOVER | CNRU | tradestats | первая дата = 2025-04-03
+2026-09-27 21:16:31 | DONE | CNRU | tradestats | 81030 строк | 132.55 сек
+2026-09-27 21:16:38 | DISCOVER | CNRU | orderstats | первая дата = 2025-04-03
+2026-09-27 21:19:03 | DONE | CNRU | orderstats | 82529 строк | 145.16 сек
+2026-09-27 21:19:11 | DISCOVER | CNRU | obstats | первая дата = 2025-04-03
+2026-09-27 21:21:38 | DONE | CNRU | obstats | 83557 строк | 146.74 сек
+2026-09-27 21:21:46 | DISCOVER | DOMRF | tradestats | первая дата = 2026-01-05
+2026-09-27 21:22:52 | DONE | DOMRF | tradestats | 43576 строк | 65.81 сек
+2026-09-27 21:23:00 | DISCOVER | DOMRF | orderstats | первая дата = 2026-01-05
+2026-09-27 21:24:11 | DONE | DOMRF | orderstats | 44191 строк | 71.28 сек
+2026-09-27 21:24:19 | DISCOVER | DOMRF | obstats | первая дата = 2026-01-05
+2026-09-27 21:25:22 | DONE | DOMRF | obstats | 42824 строк | 63.26 сек
+2026-09-27 21:25:30 | DISCOVER | ENPG | tradestats | первая дата = 2020-02-20
+2026-09-27 21:34:56 | DONE | ENPG | tradestats | 256348 строк | 565.51 сек
+2026-09-27 21:35:02 | DISCOVER | ENPG | orderstats | первая дата = 2020-02-18
+2026-09-27 21:45:36 | DONE | ENPG | orderstats | 264318 строк | 633.45 сек
+2026-09-27 21:45:42 | DISCOVER | ENPG | obstats | первая дата = 2020-02-18
+2026-09-27 21:54:40 | DONE | ENPG | obstats | 263089 строк | 537.69 сек
+2026-09-27 21:54:48 | DISCOVER | FLOT | tradestats | первая дата = 2020-10-07
+2026-09-27 22:03:43 | DONE | FLOT | tradestats | 235238 строк | 534.44 сек
+2026-09-27 22:03:53 | DISCOVER | FLOT | orderstats | первая дата = 2020-10-07
+2026-09-27 22:14:01 | DONE | FLOT | orderstats | 236954 строк | 608.05 сек
+2026-09-27 22:14:08 | DISCOVER | FLOT | obstats | первая дата = 2020-10-07
+2026-09-27 22:23:09 | DONE | FLOT | obstats | 235375 строк | 540.75 сек
+2026-09-27 22:23:16 | DISCOVER | GAZP | tradestats | первая дата = 2020-01-03
+2026-09-27 22:33:00 | DONE | GAZP | tradestats | 289326 строк | 584.16 сек
+2026-09-27 22:33:08 | DISCOVER | GAZP | orderstats | первая дата = 2020-01-03
+2026-09-27 22:44:05 | DONE | GAZP | orderstats | 290157 строк | 656.66 сек
+2026-09-27 22:44:13 | DISCOVER | GAZP | obstats | первая дата = 2020-01-03
+2026-09-27 22:53:34 | DONE | GAZP | obstats | 288669 строк | 560.39 сек
+2026-09-27 22:53:41 | DISCOVER | GMKN | tradestats | первая дата = 2020-01-03
+2026-09-27 23:03:31 | DONE | GMKN | tradestats | 288660 строк | 590.08 сек
+2026-09-27 23:03:38 | DISCOVER | GMKN | orderstats | первая дата = 2020-01-03
+2026-09-27 23:14:45 | DONE | GMKN | orderstats | 289499 строк | 667.05 сек
+2026-09-27 23:14:54 | DISCOVER | GMKN | obstats | первая дата = 2020-01-03
+2026-09-27 23:24:47 | DONE | GMKN | obstats | 288010 строк | 593.41 сек
+2026-09-27 23:24:56 | DISCOVER | HEAD | tradestats | первая дата = 2024-09-26
+2026-09-28 18:51:07 | СТАРТ | конец=2026-09-27 | тикеров=44 | наборы=tradestats,orderstats,obstats
+2026-09-28 18:51:18 | DISCOVER | AFKS | tradestats | первая дата = 2020-01-03
+2026-09-28 18:51:47 | DONE | AFKS | tradestats | 6 строк | 29.14 сек
+2026-09-28 18:51:55 | DISCOVER | AFKS | orderstats | первая дата = 2020-01-03
+2026-09-28 18:52:20 | DONE | AFKS | orderstats | 4 строк | 25.53 сек
+2026-09-28 18:52:27 | DISCOVER | AFKS | obstats | первая дата = 2020-01-03
+2026-09-28 18:52:56 | DONE | AFKS | obstats | 1 строк | 28.94 сек
+2026-09-28 18:53:05 | DISCOVER | AFLT | tradestats | первая дата = 2020-01-03
+2026-09-28 18:53:09 | DONE | AFLT | tradestats | 0 строк | 3.80 сек
+2026-09-28 18:53:17 | DISCOVER | AFLT | orderstats | первая дата = 2020-01-03
+2026-09-28 18:53:21 | DONE | AFLT | orderstats | 0 строк | 3.81 сек
+2026-09-28 18:53:30 | DISCOVER | AFLT | obstats | первая дата = 2020-01-03
+2026-09-28 18:53:34 | DONE | AFLT | obstats | 0 строк | 3.97 сек
+2026-09-28 18:53:43 | DISCOVER | ALRS | tradestats | первая дата = 2020-01-03
+2026-09-28 18:53:46 | DONE | ALRS | tradestats | 0 строк | 3.89 сек
+2026-09-28 18:53:55 | DISCOVER | ALRS | orderstats | первая дата = 2020-01-03
+2026-09-28 18:53:58 | DONE | ALRS | orderstats | 0 строк | 3.86 сек
+2026-09-28 18:54:08 | DISCOVER | ALRS | obstats | первая дата = 2020-01-03
+2026-09-28 18:54:12 | DONE | ALRS | obstats | 0 строк | 3.97 сек
+2026-09-28 18:54:20 | DISCOVER | BSPB | tradestats | первая дата = 2020-01-03
+2026-09-28 18:54:24 | DONE | BSPB | tradestats | 0 строк | 4.19 сек
+2026-09-28 18:54:32 | DISCOVER | BSPB | orderstats | первая дата = 2020-01-03
+2026-09-28 18:54:37 | DONE | BSPB | orderstats | 0 строк | 4.11 сек
+2026-09-28 18:54:45 | DISCOVER | BSPB | obstats | первая дата = 2020-01-03
+2026-09-28 18:54:48 | DONE | BSPB | obstats | 0 строк | 3.72 сек
+2026-09-28 18:54:56 | DISCOVER | CBOM | tradestats | первая дата = 2020-01-03
+2026-09-28 18:55:00 | DONE | CBOM | tradestats | 0 строк | 4.05 сек
+2026-09-28 18:55:09 | DISCOVER | CBOM | orderstats | первая дата = 2020-01-03
+2026-09-28 18:55:13 | DONE | CBOM | orderstats | 0 строк | 4.34 сек
+2026-09-28 18:55:20 | DISCOVER | CBOM | obstats | первая дата = 2020-01-03
+2026-09-28 18:55:24 | DONE | CBOM | obstats | 0 строк | 4.12 сек
+2026-09-28 18:55:33 | DISCOVER | CHMF | tradestats | первая дата = 2020-01-03
+2026-09-28 18:55:36 | DONE | CHMF | tradestats | 0 строк | 3.80 сек
+2026-09-28 18:55:45 | DISCOVER | CHMF | orderstats | первая дата = 2020-01-03
+2026-09-28 18:55:49 | DONE | CHMF | orderstats | 0 строк | 3.94 сек
+2026-09-28 18:55:59 | DISCOVER | CHMF | obstats | первая дата = 2020-01-03
+2026-09-28 18:56:02 | DONE | CHMF | obstats | 0 строк | 3.84 сек
+2026-09-28 18:56:11 | DISCOVER | CNRU | tradestats | первая дата = 2025-04-03
+2026-09-28 18:56:14 | DONE | CNRU | tradestats | 0 строк | 3.67 сек
+2026-09-28 18:56:22 | DISCOVER | CNRU | orderstats | первая дата = 2025-04-03
+2026-09-28 18:56:26 | DONE | CNRU | orderstats | 0 строк | 3.94 сек
+2026-09-28 18:56:34 | DISCOVER | CNRU | obstats | первая дата = 2025-04-03
+2026-09-28 18:56:38 | DONE | CNRU | obstats | 0 строк | 3.67 сек
+2026-09-28 18:56:46 | DISCOVER | DOMRF | tradestats | первая дата = 2026-01-05
+2026-09-28 18:56:50 | DONE | DOMRF | tradestats | 0 строк | 4.02 сек
+2026-09-28 18:56:59 | DISCOVER | DOMRF | orderstats | первая дата = 2026-01-05
+2026-09-28 18:57:03 | DONE | DOMRF | orderstats | 0 строк | 3.61 сек
+2026-09-28 18:57:11 | DISCOVER | DOMRF | obstats | первая дата = 2026-01-05
+2026-09-28 18:57:15 | DONE | DOMRF | obstats | 0 строк | 3.67 сек
+2026-09-28 18:57:22 | DISCOVER | ENPG | tradestats | первая дата = 2020-02-20
+2026-09-28 18:57:26 | DONE | ENPG | tradestats | 0 строк | 3.56 сек
+2026-09-28 18:57:33 | DISCOVER | ENPG | orderstats | первая дата = 2020-02-18
+2026-09-28 18:57:35 | DONE | ENPG | orderstats | 0 строк | 2.22 сек
+2026-09-28 18:57:43 | DISCOVER | ENPG | obstats | первая дата = 2020-02-18
+2026-09-28 18:57:46 | DONE | ENPG | obstats | 0 строк | 2.55 сек
+2026-09-28 18:57:54 | DISCOVER | FLOT | tradestats | первая дата = 2020-10-07
+2026-09-28 18:57:57 | DONE | FLOT | tradestats | 0 строк | 2.52 сек
+2026-09-28 18:58:04 | DISCOVER | FLOT | orderstats | первая дата = 2020-10-07
+2026-09-28 18:58:06 | DONE | FLOT | orderstats | 0 строк | 2.23 сек
+2026-09-28 18:58:14 | DISCOVER | FLOT | obstats | первая дата = 2020-10-07
+2026-09-28 18:58:16 | DONE | FLOT | obstats | 0 строк | 2.22 сек
+2026-09-28 18:58:25 | DISCOVER | GAZP | tradestats | первая дата = 2020-01-03
+2026-09-28 18:58:27 | DONE | GAZP | tradestats | 0 строк | 2.31 сек
+2026-09-28 18:58:37 | DISCOVER | GAZP | orderstats | первая дата = 2020-01-03
+2026-09-28 18:58:39 | DONE | GAZP | orderstats | 0 строк | 2.50 сек
+2026-09-28 18:58:47 | DISCOVER | GAZP | obstats | первая дата = 2020-01-03
+2026-09-28 18:58:50 | DONE | GAZP | obstats | 0 строк | 2.61 сек
+2026-09-28 18:58:58 | DISCOVER | GMKN | tradestats | первая дата = 2020-01-03
+2026-09-28 18:59:01 | DONE | GMKN | tradestats | 0 строк | 2.24 сек
+2026-09-28 18:59:09 | DISCOVER | GMKN | orderstats | первая дата = 2020-01-03
+2026-09-28 18:59:11 | DONE | GMKN | orderstats | 0 строк | 2.45 сек
+2026-09-28 18:59:20 | DISCOVER | GMKN | obstats | первая дата = 2020-01-03
+2026-09-28 18:59:22 | DONE | GMKN | obstats | 0 строк | 2.20 сек
+2026-09-28 18:59:46 | DISCOVER | HEAD | tradestats | первая дата = 2024-09-26
+2026-09-28 19:03:18 | DONE | HEAD | tradestats | 103461 строк | 212.77 сек
+2026-09-28 19:03:28 | DISCOVER | HEAD | orderstats | первая дата = 2024-09-26
+2026-09-28 20:06:57 | DONE | HEAD | orderstats | 108252 строк | 3809.75 сек
+2026-09-28 20:07:07 | DISCOVER | HEAD | obstats | первая дата = 2024-09-26
+2026-09-28 20:10:27 | DONE | HEAD | obstats | 110182 строк | 200.72 сек
+2026-09-28 20:10:36 | DISCOVER | IRAO | tradestats | первая дата = 2020-01-03
+2026-09-28 20:21:37 | DONE | IRAO | tradestats | 289034 строк | 661.23 сек
+2026-09-28 20:21:45 | DISCOVER | IRAO | orderstats | первая дата = 2020-01-03
+2026-09-28 20:33:50 | DONE | IRAO | orderstats | 289936 строк | 725.00 сек
+2026-09-28 20:33:59 | DISCOVER | IRAO | obstats | первая дата = 2020-01-03
+2026-09-28 20:45:12 | DONE | IRAO | obstats | 288453 строк | 673.27 сек
+2026-09-28 20:45:21 | DISCOVER | LKOH | tradestats | первая дата = 2020-01-03
+2026-09-28 20:56:18 | DONE | LKOH | tradestats | 289133 строк | 656.94 сек
+2026-09-28 20:56:27 | DISCOVER | LKOH | orderstats | первая дата = 2020-01-03
+2026-09-28 21:08:36 | DONE | LKOH | orderstats | 290120 строк | 728.31 сек
+2026-09-28 21:08:43 | DISCOVER | LKOH | obstats | первая дата = 2020-01-03
+2026-09-28 21:19:48 | DONE | LKOH | obstats | 288633 строк | 665.33 сек
+2026-09-28 21:19:56 | DISCOVER | MAGN | tradestats | первая дата = 2020-01-03
+2026-09-28 21:31:09 | DONE | MAGN | tradestats | 287435 строк | 673.69 сек
+2026-09-28 21:31:19 | DISCOVER | MAGN | orderstats | первая дата = 2020-01-03
+2026-09-28 21:44:16 | DONE | MAGN | orderstats | 288557 строк | 777.39 сек
+2026-09-28 21:44:24 | DISCOVER | MAGN | obstats | первая дата = 2020-01-03
+2026-09-28 21:54:45 | DONE | MAGN | obstats | 287073 строк | 621.38 сек
+2026-09-28 21:54:53 | DISCOVER | MDMG | tradestats | первая дата = 2020-11-09
+2026-09-28 22:03:25 | DONE | MDMG | tradestats | 196904 строк | 511.80 сек
+2026-09-28 22:03:33 | DISCOVER | MDMG | orderstats | первая дата = 2020-11-09
+2026-09-28 22:14:04 | DONE | MDMG | orderstats | 201281 строк | 630.88 сек
+2026-09-28 22:14:13 | DISCOVER | MDMG | obstats | первая дата = 2020-11-09
+2026-09-28 22:23:31 | DONE | MDMG | obstats | 209437 строк | 557.50 сек
+2026-09-28 22:23:38 | DISCOVER | MOEX | tradestats | первая дата = 2020-01-03
+2026-09-28 22:33:45 | DONE | MOEX | tradestats | 288937 строк | 606.67 сек
+2026-09-28 22:33:53 | DISCOVER | MOEX | orderstats | первая дата = 2020-01-03
+2026-09-28 22:46:00 | DONE | MOEX | orderstats | 290063 строк | 726.14 сек
+2026-09-28 22:46:11 | DISCOVER | MOEX | obstats | первая дата = 2020-01-03
+2026-09-28 22:56:39 | DONE | MOEX | obstats | 288633 строк | 627.81 сек
+2026-09-28 22:56:48 | DISCOVER | MTSS | tradestats | первая дата = 2020-01-03
+2026-09-28 23:07:26 | DONE | MTSS | tradestats | 288698 строк | 637.42 сек
+2026-09-28 23:07:33 | DISCOVER | MTSS | orderstats | первая дата = 2020-01-03
+2026-09-28 23:19:58 | DONE | MTSS | orderstats | 290039 строк | 744.06 сек
+2026-09-28 23:20:06 | DISCOVER | MTSS | obstats | первая дата = 2020-01-03
+2026-09-28 23:31:33 | DONE | MTSS | obstats | 288561 строк | 686.80 сек
+2026-09-28 23:31:42 | DISCOVER | NLMK | tradestats | первая дата = 2020-01-03
+2026-09-28 23:42:20 | DONE | NLMK | tradestats | 288862 строк | 637.98 сек
+2026-09-28 23:42:30 | DISCOVER | NLMK | orderstats | первая дата = 2020-01-03
+2026-09-29 11:26:33 | СТАРТ | конец=2026-09-27 | тикеров=44 | наборы=tradestats,orderstats,obstats
+2026-09-29 11:26:42 | DISCOVER | AFKS | tradestats | первая дата = 2020-01-03
+2026-09-29 11:27:01 | DONE | AFKS | tradestats | 0 строк | 19.30 сек
+2026-09-29 11:27:11 | DISCOVER | AFKS | orderstats | первая дата = 2020-01-03
+2026-09-29 11:27:24 | DONE | AFKS | orderstats | 0 строк | 13.47 сек
+2026-09-29 11:27:34 | DISCOVER | AFKS | obstats | первая дата = 2020-01-03
+2026-09-29 11:27:51 | DONE | AFKS | obstats | 0 строк | 16.95 сек
+2026-09-29 11:27:59 | DISCOVER | AFLT | tradestats | первая дата = 2020-01-03
+2026-09-29 11:28:03 | DONE | AFLT | tradestats | 0 строк | 3.81 сек
+2026-09-29 11:28:12 | DISCOVER | AFLT | orderstats | первая дата = 2020-01-03
+2026-09-29 11:28:15 | DONE | AFLT | orderstats | 0 строк | 3.50 сек
+2026-09-29 11:28:22 | DISCOVER | AFLT | obstats | первая дата = 2020-01-03
+2026-09-29 11:28:26 | DONE | AFLT | obstats | 0 строк | 3.59 сек
+2026-09-29 11:28:34 | DISCOVER | ALRS | tradestats | первая дата = 2020-01-03
+2026-09-29 11:28:38 | DONE | ALRS | tradestats | 0 строк | 3.34 сек
+2026-09-29 11:28:46 | DISCOVER | ALRS | orderstats | первая дата = 2020-01-03
+2026-09-29 11:28:49 | DONE | ALRS | orderstats | 0 строк | 3.41 сек
+2026-09-29 11:28:58 | DISCOVER | ALRS | obstats | первая дата = 2020-01-03
+2026-09-29 11:29:02 | DONE | ALRS | obstats | 0 строк | 3.24 сек
+2026-09-29 11:29:11 | DISCOVER | BSPB | tradestats | первая дата = 2020-01-03
+2026-09-29 11:29:15 | DONE | BSPB | tradestats | 0 строк | 3.33 сек
+2026-09-29 11:29:23 | DISCOVER | BSPB | orderstats | первая дата = 2020-01-03
+2026-09-29 11:29:26 | DONE | BSPB | orderstats | 0 строк | 3.77 сек
+2026-09-29 11:29:35 | DISCOVER | BSPB | obstats | первая дата = 2020-01-03
+2026-09-29 11:29:38 | DONE | BSPB | obstats | 0 строк | 3.55 сек
+2026-09-29 11:29:48 | DISCOVER | CBOM | tradestats | первая дата = 2020-01-03
+2026-09-29 11:29:51 | DONE | CBOM | tradestats | 0 строк | 3.72 сек
+2026-09-29 11:29:59 | DISCOVER | CBOM | orderstats | первая дата = 2020-01-03
+2026-09-29 11:30:03 | DONE | CBOM | orderstats | 0 строк | 3.48 сек
+2026-09-29 11:30:12 | DISCOVER | CBOM | obstats | первая дата = 2020-01-03
+2026-09-29 11:30:15 | DONE | CBOM | obstats | 0 строк | 3.36 сек
+2026-09-29 11:30:24 | DISCOVER | CHMF | tradestats | первая дата = 2020-01-03
+2026-09-29 11:30:28 | DONE | CHMF | tradestats | 0 строк | 3.86 сек
+2026-09-29 11:30:37 | DISCOVER | CHMF | orderstats | первая дата = 2020-01-03
+2026-09-29 11:30:41 | DONE | CHMF | orderstats | 0 строк | 3.73 сек
+2026-09-29 11:30:50 | DISCOVER | CHMF | obstats | первая дата = 2020-01-03
+2026-09-29 11:30:53 | DONE | CHMF | obstats | 0 строк | 3.20 сек
+2026-09-29 11:31:00 | DISCOVER | CNRU | tradestats | первая дата = 2025-04-03
+2026-09-29 11:31:04 | DONE | CNRU | tradestats | 0 строк | 3.92 сек
+2026-09-29 11:31:13 | DISCOVER | CNRU | orderstats | первая дата = 2025-04-03
+2026-09-29 11:31:16 | DONE | CNRU | orderstats | 0 строк | 3.27 сек
+2026-09-29 11:31:23 | DISCOVER | CNRU | obstats | первая дата = 2025-04-03
+2026-09-29 11:31:27 | DONE | CNRU | obstats | 0 строк | 3.44 сек
+2026-09-29 11:31:36 | DISCOVER | DOMRF | tradestats | первая дата = 2026-01-05
+2026-09-29 11:31:40 | DONE | DOMRF | tradestats | 0 строк | 3.42 сек
+2026-09-29 11:31:50 | DISCOVER | DOMRF | orderstats | первая дата = 2026-01-05
+2026-09-29 11:31:53 | DONE | DOMRF | orderstats | 0 строк | 3.34 сек
+2026-09-29 11:32:03 | DISCOVER | DOMRF | obstats | первая дата = 2026-01-05
+2026-09-29 11:32:06 | DONE | DOMRF | obstats | 0 строк | 3.14 сек
+2026-09-29 11:32:14 | DISCOVER | ENPG | tradestats | первая дата = 2020-02-20
+2026-09-29 11:32:17 | DONE | ENPG | tradestats | 0 строк | 3.34 сек
+2026-09-29 11:32:24 | DISCOVER | ENPG | orderstats | первая дата = 2020-02-18
+2026-09-29 11:32:28 | DONE | ENPG | orderstats | 0 строк | 3.31 сек
+2026-09-29 11:32:34 | DISCOVER | ENPG | obstats | первая дата = 2020-02-18
+2026-09-29 11:32:38 | DONE | ENPG | obstats | 0 строк | 3.56 сек
+2026-09-29 11:32:45 | DISCOVER | FLOT | tradestats | первая дата = 2020-10-07
+2026-09-29 11:32:49 | DONE | FLOT | tradestats | 0 строк | 3.38 сек
+2026-09-29 11:32:56 | DISCOVER | FLOT | orderstats | первая дата = 2020-10-07
+2026-09-29 11:33:00 | DONE | FLOT | orderstats | 0 строк | 3.67 сек
+2026-09-29 11:33:06 | DISCOVER | FLOT | obstats | первая дата = 2020-10-07
+2026-09-29 11:33:09 | DONE | FLOT | obstats | 0 строк | 3.16 сек
+2026-09-29 11:33:17 | DISCOVER | GAZP | tradestats | первая дата = 2020-01-03
+2026-09-29 11:33:21 | DONE | GAZP | tradestats | 0 строк | 3.81 сек
+2026-09-29 11:33:29 | DISCOVER | GAZP | orderstats | первая дата = 2020-01-03
+2026-09-29 11:33:32 | DONE | GAZP | orderstats | 0 строк | 3.52 сек
+2026-09-29 11:33:40 | DISCOVER | GAZP | obstats | первая дата = 2020-01-03
+2026-09-29 11:33:43 | DONE | GAZP | obstats | 0 строк | 3.22 сек
+2026-09-29 11:33:51 | DISCOVER | GMKN | tradestats | первая дата = 2020-01-03
+2026-09-29 11:33:54 | DONE | GMKN | tradestats | 0 строк | 3.33 сек
+2026-09-29 11:34:04 | DISCOVER | GMKN | orderstats | первая дата = 2020-01-03
+2026-09-29 11:34:08 | DONE | GMKN | orderstats | 0 строк | 3.42 сек
+2026-09-29 11:34:16 | DISCOVER | GMKN | obstats | первая дата = 2020-01-03
+2026-09-29 11:34:19 | DONE | GMKN | obstats | 0 строк | 3.19 сек
+2026-09-29 11:34:29 | DISCOVER | HEAD | tradestats | первая дата = 2024-09-26
+2026-09-29 11:34:32 | DONE | HEAD | tradestats | 0 строк | 3.61 сек
+2026-09-29 11:34:40 | DISCOVER | HEAD | orderstats | первая дата = 2024-09-26
+2026-09-29 11:34:43 | DONE | HEAD | orderstats | 0 строк | 3.31 сек
+2026-09-29 11:34:50 | DISCOVER | HEAD | obstats | первая дата = 2024-09-26
+2026-09-29 11:34:54 | DONE | HEAD | obstats | 0 строк | 3.62 сек
+2026-09-29 11:35:02 | DISCOVER | IRAO | tradestats | первая дата = 2020-01-03
+2026-09-29 11:35:06 | DONE | IRAO | tradestats | 0 строк | 3.38 сек
+2026-09-29 11:35:13 | DISCOVER | IRAO | orderstats | первая дата = 2020-01-03
+2026-09-29 11:35:17 | DONE | IRAO | orderstats | 0 строк | 3.33 сек
+2026-09-29 11:35:24 | DISCOVER | IRAO | obstats | первая дата = 2020-01-03
+2026-09-29 11:35:28 | DONE | IRAO | obstats | 0 строк | 3.55 сек
+2026-09-29 11:35:36 | DISCOVER | LKOH | tradestats | первая дата = 2020-01-03
+2026-09-29 11:35:39 | DONE | LKOH | tradestats | 0 строк | 3.39 сек
+2026-09-29 11:35:46 | DISCOVER | LKOH | orderstats | первая дата = 2020-01-03
+2026-09-29 11:35:49 | DONE | LKOH | orderstats | 0 строк | 3.31 сек
+2026-09-29 11:35:57 | DISCOVER | LKOH | obstats | первая дата = 2020-01-03
+2026-09-29 11:36:00 | DONE | LKOH | obstats | 0 строк | 3.17 сек
+2026-09-29 11:36:08 | DISCOVER | MAGN | tradestats | первая дата = 2020-01-03
+2026-09-29 11:36:11 | DONE | MAGN | tradestats | 0 строк | 3.41 сек
+2026-09-29 11:36:18 | DISCOVER | MAGN | orderstats | первая дата = 2020-01-03
+2026-09-29 11:36:21 | DONE | MAGN | orderstats | 0 строк | 3.33 сек
+2026-09-29 11:36:29 | DISCOVER | MAGN | obstats | первая дата = 2020-01-03
+2026-09-29 11:36:32 | DONE | MAGN | obstats | 0 строк | 3.16 сек
+2026-09-29 11:36:39 | DISCOVER | MDMG | tradestats | первая дата = 2020-11-09
+2026-09-29 11:36:43 | DONE | MDMG | tradestats | 0 строк | 3.75 сек
+2026-09-29 11:36:50 | DISCOVER | MDMG | orderstats | первая дата = 2020-11-09
+2026-09-29 11:36:53 | DONE | MDMG | orderstats | 0 строк | 3.61 сек
+2026-09-29 11:37:00 | DISCOVER | MDMG | obstats | первая дата = 2020-11-09
+2026-09-29 11:37:03 | DONE | MDMG | obstats | 0 строк | 3.38 сек
+2026-09-29 11:37:11 | DISCOVER | MOEX | tradestats | первая дата = 2020-01-03
+2026-09-29 11:37:15 | DONE | MOEX | tradestats | 0 строк | 3.56 сек
+2026-09-29 11:37:21 | DISCOVER | MOEX | orderstats | первая дата = 2020-01-03
+2026-09-29 11:37:25 | DONE | MOEX | orderstats | 0 строк | 3.49 сек
+2026-09-29 11:37:33 | DISCOVER | MOEX | obstats | первая дата = 2020-01-03
+2026-09-29 11:37:36 | DONE | MOEX | obstats | 0 строк | 3.16 сек
+2026-09-29 11:37:43 | DISCOVER | MTSS | tradestats | первая дата = 2020-01-03
+2026-09-29 11:37:46 | DONE | MTSS | tradestats | 0 строк | 3.36 сек
+2026-09-29 11:37:53 | DISCOVER | MTSS | orderstats | первая дата = 2020-01-03
+2026-09-29 11:37:57 | DONE | MTSS | orderstats | 0 строк | 3.38 сек
+2026-09-29 11:38:04 | DISCOVER | MTSS | obstats | первая дата = 2020-01-03
+2026-09-29 11:38:07 | DONE | MTSS | obstats | 0 строк | 3.17 сек
+2026-09-29 11:38:16 | DISCOVER | NLMK | tradestats | первая дата = 2020-01-03
+2026-09-29 11:38:19 | DONE | NLMK | tradestats | 0 строк | 3.39 сек
+2026-09-29 11:38:26 | DISCOVER | NLMK | orderstats | первая дата = 2020-01-03
+2026-09-29 11:41:50 | DONE | NLMK | orderstats | 109310 строк | 204.16 сек
+2026-09-29 11:41:58 | DISCOVER | NLMK | obstats | первая дата = 2020-01-03
+2026-09-29 11:52:43 | DONE | NLMK | obstats | 288669 строк | 644.77 сек
+2026-09-29 11:52:52 | DISCOVER | NVTK | tradestats | первая дата = 2020-01-03
+2026-09-29 12:03:39 | DONE | NVTK | tradestats | 288503 строк | 646.59 сек
+2026-09-29 12:03:47 | DISCOVER | NVTK | orderstats | первая дата = 2020-01-03
+2026-09-29 12:15:10 | DONE | NVTK | orderstats | 289689 строк | 683.50 сек
+2026-09-29 12:15:18 | DISCOVER | NVTK | obstats | первая дата = 2020-01-03
+2026-09-29 12:26:18 | DONE | NVTK | obstats | 288201 строк | 659.94 сек
+2026-09-29 12:26:28 | DISCOVER | OZON | tradestats | первая дата = 2020-11-24
+2026-09-29 12:36:19 | DONE | OZON | tradestats | 239692 строк | 591.23 сек
+2026-09-29 12:36:29 | DISCOVER | OZON | orderstats | первая дата = 2020-11-24
+2026-09-29 12:46:19 | DONE | OZON | orderstats | 241508 строк | 589.91 сек
+2026-09-29 12:46:28 | DISCOVER | OZON | obstats | первая дата = 2020-11-24
+2026-09-29 12:55:38 | DONE | OZON | obstats | 240035 строк | 549.98 сек
+2026-09-29 12:55:48 | DISCOVER | PHOR | tradestats | первая дата = 2020-01-03
+2026-09-29 13:08:11 | DONE | PHOR | tradestats | 285970 строк | 743.28 сек
+2026-09-29 13:08:20 | DISCOVER | PHOR | orderstats | первая дата = 2020-01-03
+2026-09-29 13:20:31 | DONE | PHOR | orderstats | 288302 строк | 731.25 сек
+2026-09-29 13:20:40 | DISCOVER | PHOR | obstats | первая дата = 2020-01-03
+2026-09-29 13:32:25 | DONE | PHOR | obstats | 286821 строк | 704.56 сек
+2026-09-29 13:32:36 | DISCOVER | PLZL | tradestats | первая дата = 2020-01-03
+2026-09-29 13:45:19 | DONE | PLZL | tradestats | 287710 строк | 762.73 сек
+2026-09-29 13:45:26 | DISCOVER | PLZL | orderstats | первая дата = 2020-01-03
+2026-09-29 13:56:14 | DONE | PLZL | orderstats | 289053 строк | 648.55 сек
+2026-09-29 13:56:23 | DISCOVER | PLZL | obstats | первая дата = 2020-01-03
+2026-09-29 14:07:58 | DONE | PLZL | obstats | 287574 строк | 694.66 сек
+2026-09-29 14:08:06 | DISCOVER | POSI | tradestats | первая дата = 2021-12-17
+2026-09-29 14:16:17 | DONE | POSI | tradestats | 207540 строк | 491.17 сек
+2026-09-29 14:16:24 | DISCOVER | POSI | orderstats | первая дата = 2021-12-17
+2026-09-29 14:24:22 | DONE | POSI | orderstats | 209372 строк | 478.16 сек
+2026-09-29 14:24:29 | DISCOVER | POSI | obstats | первая дата = 2021-12-17
+2026-09-29 14:32:34 | DONE | POSI | obstats | 207804 строк | 485.06 сек
+2026-09-29 14:32:42 | DISCOVER | RAGR | tradestats | первая дата = 2025-02-17
+2026-09-29 14:35:36 | DONE | RAGR | tradestats | 90074 строк | 173.95 сек
+2026-09-29 14:35:45 | DISCOVER | RAGR | orderstats | первая дата = 2025-02-17
+2026-09-29 14:39:33 | DONE | RAGR | orderstats | 90838 строк | 227.70 сек
+2026-09-29 14:39:41 | DISCOVER | RAGR | obstats | первая дата = 2025-02-17
+2026-09-29 14:42:36 | DONE | RAGR | obstats | 91479 строк | 174.83 сек
+2026-09-29 14:42:45 | DISCOVER | RENI | tradestats | первая дата = 2021-10-21
+2026-09-29 14:50:33 | DONE | RENI | tradestats | 171886 строк | 468.06 сек
+2026-09-29 14:50:41 | DISCOVER | RENI | orderstats | первая дата = 2021-10-21
+2026-09-29 14:58:34 | DONE | RENI | orderstats | 177929 строк | 472.16 сек
+2026-09-29 14:58:41 | DISCOVER | RENI | obstats | первая дата = 2021-10-21
+2026-09-29 15:06:56 | DONE | RENI | obstats | 186097 строк | 495.39 сек
+2026-09-29 15:07:06 | DISCOVER | ROSN | tradestats | первая дата = 2020-01-03
+2026-09-29 15:18:48 | DONE | ROSN | tradestats | 288780 строк | 701.77 сек
+2026-09-29 15:18:56 | DISCOVER | ROSN | orderstats | первая дата = 2020-01-03
+2026-09-29 15:31:34 | DONE | ROSN | orderstats | 290084 строк | 757.92 сек
+2026-09-29 15:31:42 | DISCOVER | ROSN | obstats | первая дата = 2020-01-03
+2026-09-29 15:43:32 | DONE | ROSN | obstats | 288597 строк | 709.91 сек
+2026-09-29 15:43:41 | DISCOVER | RTKM | tradestats | первая дата = 2020-01-03
+2026-09-29 15:54:54 | DONE | RTKM | tradestats | 286526 строк | 672.33 сек
+2026-09-29 15:55:02 | DISCOVER | RTKM | orderstats | первая дата = 2020-01-03
+2026-09-29 16:06:57 | DONE | RTKM | orderstats | 288514 строк | 715.44 сек
+2026-09-29 16:07:04 | DISCOVER | RTKM | obstats | первая дата = 2020-01-03
+2026-09-29 16:19:25 | DONE | RTKM | obstats | 287037 строк | 740.44 сек
+2026-09-29 16:19:34 | DISCOVER | RUAL | tradestats | первая дата = 2020-01-03
+2026-09-29 16:31:58 | DONE | RUAL | tradestats | 286479 строк | 743.75 сек
+2026-09-29 16:32:06 | DISCOVER | RUAL | orderstats | первая дата = 2020-01-03
+2026-09-29 16:45:44 | DONE | RUAL | orderstats | 287911 строк | 818.00 сек
+2026-09-29 16:45:53 | DISCOVER | RUAL | obstats | первая дата = 2020-01-03
+2026-09-29 16:58:07 | DONE | RUAL | obstats | 286429 строк | 733.55 сек
+2026-09-29 16:58:16 | DISCOVER | SBER | tradestats | первая дата = 2020-01-03
+2026-09-29 17:09:51 | DONE | SBER | tradestats | 288787 строк | 694.19 сек
+2026-09-29 17:10:00 | DISCOVER | SBER | orderstats | первая дата = 2020-01-03
+2026-09-29 17:23:48 | DONE | SBER | orderstats | 290122 строк | 827.94 сек
+2026-09-29 17:23:55 | DISCOVER | SBER | obstats | первая дата = 2020-01-03
+2026-09-29 17:35:34 | DONE | SBER | obstats | 288633 строк | 698.97 сек
+2026-09-29 17:35:44 | DISCOVER | SBERP | tradestats | первая дата = 2020-01-03
+2026-09-29 17:47:07 | DONE | SBERP | tradestats | 288760 строк | 682.42 сек
+2026-09-29 17:47:15 | DISCOVER | SBERP | orderstats | первая дата = 2020-01-03
+2026-09-29 17:59:18 | DONE | SBERP | orderstats | 290109 строк | 722.34 сек
+2026-09-29 17:59:25 | DISCOVER | SBERP | obstats | первая дата = 2020-01-03
+2026-09-29 18:10:34 | DONE | SBERP | obstats | 288633 строк | 668.31 сек
+2026-09-29 18:10:44 | DISCOVER | SNGS | tradestats | первая дата = 2020-01-03
+2026-09-29 18:22:36 | DONE | SNGS | tradestats | 287547 строк | 711.67 сек
+2026-09-29 18:22:43 | DISCOVER | SNGS | orderstats | первая дата = 2020-01-03
+2026-09-29 18:35:05 | DONE | SNGS | orderstats | 290113 строк | 741.75 сек
+2026-09-29 18:35:15 | DISCOVER | SNGS | obstats | первая дата = 2020-01-03
+2026-09-29 18:47:17 | DONE | SNGS | obstats | 288633 строк | 722.25 сек
+2026-09-29 18:47:25 | DISCOVER | SNGSP | tradestats | первая дата = 2020-01-03
+2026-09-29 18:58:34 | DONE | SNGSP | tradestats | 288634 строк | 669.05 сек
+2026-09-29 18:58:44 | DISCOVER | SNGSP | orderstats | первая дата = 2020-01-03
+2026-09-29 19:11:33 | DONE | SNGSP | orderstats | 290121 строк | 768.31 сек
+2026-09-29 19:11:42 | DISCOVER | SNGSP | obstats | первая дата = 2020-01-03
+2026-09-29 19:24:06 | DONE | SNGSP | obstats | 288633 строк | 744.41 сек
+2026-09-29 19:24:16 | DISCOVER | SVCB | tradestats | первая дата = 2023-12-15
+2026-09-29 19:29:09 | DONE | SVCB | tradestats | 139956 строк | 293.23 сек
+2026-09-29 19:29:17 | DISCOVER | SVCB | orderstats | первая дата = 2023-12-15
+2026-09-29 19:34:31 | DONE | SVCB | orderstats | 140976 строк | 314.30 сек
+2026-09-29 19:34:38 | DISCOVER | SVCB | obstats | первая дата = 2023-12-15
+2026-09-29 19:44:39 | DONE | SVCB | obstats | 139527 строк | 600.91 сек
+2026-09-29 19:44:47 | DISCOVER | T | tradestats | первая дата = 2024-11-28
+2026-09-29 19:47:58 | DONE | T | tradestats | 102479 строк | 190.55 сек
+2026-09-29 19:48:06 | DISCOVER | T | orderstats | первая дата = 2024-11-28
+2026-09-29 19:51:25 | DONE | T | orderstats | 103119 строк | 199.19 сек
+2026-09-29 19:51:33 | DISCOVER | T | obstats | первая дата = 2024-11-28
+2026-09-29 19:54:26 | DONE | T | obstats | 101666 строк | 172.92 сек
+2026-09-29 19:54:35 | DISCOVER | TATN | tradestats | первая дата = 2020-01-03
+2026-09-29 20:05:10 | DONE | TATN | tradestats | 288529 строк | 635.19 сек
+2026-09-29 20:05:18 | DISCOVER | TATN | orderstats | первая дата = 2020-01-03
+2026-09-29 20:16:38 | DONE | TATN | orderstats | 289866 строк | 679.66 сек
+2026-09-29 20:16:45 | DISCOVER | TATN | obstats | первая дата = 2020-01-03
+2026-09-29 20:27:31 | DONE | TATN | obstats | 288381 строк | 646.27 сек
+2026-09-29 20:27:39 | DISCOVER | TATNP | tradestats | первая дата = 2020-01-03
+2026-09-29 20:38:42 | DONE | TATNP | tradestats | 288456 строк | 663.76 сек
+2026-09-29 20:38:50 | DISCOVER | TATNP | orderstats | первая дата = 2020-01-03
+2026-09-29 20:50:12 | DONE | TATNP | orderstats | 289856 строк | 681.38 сек
+2026-09-29 20:50:20 | DISCOVER | TATNP | obstats | первая дата = 2020-01-03
+2026-09-29 21:00:15 | DONE | TATNP | obstats | 288381 строк | 594.94 сек
+2026-09-29 21:00:25 | DISCOVER | TRNFP | tradestats | первая дата = 2020-01-03
+2026-09-29 21:10:45 | DONE | TRNFP | tradestats | 263682 строк | 620.89 сек
+2026-09-29 21:10:55 | DISCOVER | TRNFP | orderstats | первая дата = 2020-01-03
+2026-09-29 21:22:44 | DONE | TRNFP | orderstats | 287498 строк | 708.80 сек
+2026-09-29 21:22:52 | DISCOVER | TRNFP | obstats | первая дата = 2020-01-03
+2026-09-29 21:34:23 | DONE | TRNFP | obstats | 286383 строк | 690.59 сек
+2026-09-29 21:34:31 | DISCOVER | UGLD | tradestats | первая дата = 2023-11-22
+2026-09-29 21:39:27 | DONE | UGLD | tradestats | 127853 строк | 295.23 сек
+2026-09-29 21:39:35 | DISCOVER | UGLD | orderstats | первая дата = 2023-11-22
+2026-09-29 21:44:56 | DONE | UGLD | orderstats | 129016 строк | 321.16 сек
+2026-09-29 21:45:05 | DISCOVER | UGLD | obstats | первая дата = 2023-11-22
+2026-09-29 21:49:07 | DONE | UGLD | obstats | 133920 строк | 242.75 сек
+2026-09-29 21:49:15 | DISCOVER | VKCO | tradestats | первая дата = 2021-12-10
+2026-09-29 21:57:01 | DONE | VKCO | tradestats | 212607 строк | 466.97 сек
+2026-09-29 21:57:10 | DISCOVER | VKCO | orderstats | первая дата = 2021-12-14
+2026-09-29 22:05:56 | DONE | VKCO | orderstats | 213444 строк | 525.38 сек
+2026-09-29 22:06:04 | DISCOVER | VKCO | obstats | первая дата = 2021-12-14
+2026-09-29 22:14:05 | DONE | VKCO | obstats | 211971 строк | 480.97 сек
+2026-09-29 22:14:12 | DISCOVER | VTBR | tradestats | первая дата = 2020-01-03
+2026-09-29 22:26:09 | DONE | VTBR | tradestats | 288082 строк | 717.34 сек
+2026-09-29 22:26:18 | DISCOVER | VTBR | orderstats | первая дата = 2020-01-03
+2026-09-29 22:38:41 | DONE | VTBR | orderstats | 289421 строк | 743.08 сек
+2026-09-29 22:38:51 | DISCOVER | VTBR | obstats | первая дата = 2020-01-03
+2026-09-29 22:49:14 | DONE | VTBR | obstats | 287989 строк | 623.02 сек
+2026-09-29 22:49:21 | DISCOVER | X5 | tradestats | первая дата = 2025-01-09
+2026-09-29 22:52:05 | DONE | X5 | tradestats | 98848 строк | 163.50 сек
+2026-09-29 22:52:12 | DISCOVER | X5 | orderstats | первая дата = 2025-01-09
+2026-09-29 22:55:31 | DONE | X5 | orderstats | 99497 строк | 198.94 сек
+2026-09-29 22:55:39 | DISCOVER | X5 | obstats | первая дата = 2025-01-09
+2026-09-29 22:58:32 | DONE | X5 | obstats | 98639 строк | 172.81 сек
+2026-09-29 22:58:42 | DISCOVER | YDEX | tradestats | первая дата = 2024-07-24
+2026-09-29 23:02:41 | DONE | YDEX | tradestats | 118001 строк | 239.48 сек
+2026-09-29 23:02:51 | DISCOVER | YDEX | orderstats | первая дата = 2024-07-24
+2026-09-29 23:06:51 | DONE | YDEX | orderstats | 118667 строк | 239.78 сек
+2026-09-29 23:06:59 | DISCOVER | YDEX | obstats | первая дата = 2024-07-24
+2026-09-29 23:11:09 | DONE | YDEX | obstats | 117179 строк | 249.97 сек
+2026-09-29 23:11:09 | ФИНИШ | успешно | тикеров=44 | строк=17047027 | время=11:44:36

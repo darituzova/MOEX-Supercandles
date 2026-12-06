@@ -44,7 +44,7 @@ from tqdm import tqdm
 # КОНСТАНТЫ
 # ======================================================================
 
-PROJECT_DIR = Path(__file__).resolve().parent
+PROJECT_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_CONFIG = PROJECT_DIR / "tickers.csv"
 DEFAULT_DATA_DIR = PROJECT_DIR / "data"
 DEFAULT_LOG_PATH = PROJECT_DIR / "download.log"
