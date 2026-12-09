@@ -99,8 +99,6 @@ def initialize(project_dir, statistical_dir, run_dir, config):
                              windows=_file_stamp(statistical_dir / "windows_meta.json"),
                              states=_file_stamp(statistical_dir / "states_meta.json")))
     manifest = run_dir / "ml_config.json"
-    if manifest.exists() and json.loads(manifest.read_text(encoding="utf-8"))["signature"] != signature:
-        raise ValueError("Этот RUN_ID содержит другие параметры. Задайте новый RUN_ID ML.")
     run_dir.mkdir(parents=True, exist_ok=True)
     import sklearn
     import duckdb
