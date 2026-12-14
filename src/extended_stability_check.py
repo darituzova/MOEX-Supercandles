@@ -44,11 +44,10 @@ def _verify_inputs(artifact, train, validation, config):
         raise ValueError("Состав или значения выборок изменились после обучения расширенной модели")
 
 
-def review_stability(con, files, config, run_dir):
-    """Сравнить сохранённую модель и её копию с другим random_state на тех же окнах."""
+def review_stability(con, files, config, run_dir, n_runs=20):
+    """Ансамбли независимых стартов на одинаковой валидации; основные модели сохраняются."""
     import joblib
-    from sklearn.base import clone
-    from sklearn.metrics import adjusted_rand_score
+    from stability_ensemble import evaluate
 
     run_dir = Path(run_dir)
     artifacts = joblib.load(run_dir / "extended_selected.joblib")
@@ -64,43 +63,35 @@ def review_stability(con, files, config, run_dir):
             ml.sample_windows(con, config.train_stop, config.validation_stop,
                               config.validation_limit, "ml_extended", news),
         )
-    rows = []
+    rows, all_runs, all_pairs = [], [], []
     folder = run_dir / "extended_stability_check"
     for variant in VARIANTS:
         train, validation = samples[variant != "extended_full"]
         for kind in TASKS:
             artifact = artifacts[variant][kind]
             _verify_inputs(artifact, train, validation, config)
-            original = artifact["model"]
-            first_seed = original.get_params()["random_state"]
-            if first_seed != config.seed:
-                raise ValueError("Неожиданный случайный старт исходной модели")
-            repeated = clone(original).set_params(random_state=config.seed + 1)
             transform = artifact["transform"]
-            with ml.timed("Повтор расширенной модели", folder, variant=variant, task=kind):
+            with ml.timed("Ансамбль стартов расширенной модели", folder, variant=variant, task=kind):
                 x_train, x_validation = transform.transform(train), transform.transform(validation)
-                first_labels = ml._predict(original, x_validation, config.threads)
-                started = perf_counter()
-                repeated, warnings = ml._fit(repeated, x_train, config)
-                fit_seconds = perf_counter() - started
-                repeat_labels = ml._predict(repeated, x_validation, config.threads)
-                ari = float(adjusted_rand_score(first_labels, repeat_labels))
-            notes = [artifact["metrics"].get("warnings", ""), *warnings]
-            first_converged = bool(original.converged_)
-            repeat_converged = bool(repeated.converged_)
-            if not (first_converged and repeat_converged):
-                notes.append("Один из запусков не сошёлся; ARI требует осторожной интерпретации")
-            rows.append(dict(
-                variant=variant, task=kind, train_rows=len(train), validation_rows=len(validation),
-                stability_ari=ari, first_seed=first_seed, repeat_seed=config.seed + 1,
-                first_converged=first_converged, repeat_converged=repeat_converged,
-                semantic_ok=bool(artifact["metrics"]["semantic_ok"]),
-                repeat_fit_seconds=fit_seconds, warnings="; ".join(note for note in notes if note),
-            ))
-            del x_train, x_validation, repeated
+                summary, runs, pairs, _, _ = evaluate(
+                    artifact["model"], x_train, x_validation, config, n_runs)
+            rows.append(dict(variant=variant, task=kind, train_rows=len(train),
+                             validation_rows=len(validation), semantic_ok=bool(artifact["metrics"]["semantic_ok"]),
+                             **summary))
+            all_runs.append(runs.assign(variant=variant, task=kind))
+            all_pairs.append(pairs.assign(variant=variant, task=kind))
+            del x_train, x_validation
     result = pd.DataFrame(rows)
+    runs = pd.concat(all_runs, ignore_index=True)
+    pairs = pd.concat(all_pairs, ignore_index=True)
     with redirect_stdout(StringIO()):
         ml.save_table(result, folder, "extended_stability")
+        ml.save_table(runs, folder, "extended_stability_runs")
+        ml.save_table(pairs, folder, "extended_stability_pairwise_ari")
+        from analysis_data import write_json
+        write_json(folder / "experiment_meta.json", {
+            "seeds": list(range(config.seed, config.seed+int(n_runs))),
+            "ari_std_ddof": 1, "test_used": False, "training_only_transform": True})
     return result
 
 
@@ -109,42 +100,12 @@ def show_table(result):
     table = result.copy()
     table["variant"] = table.variant.map(VARIANTS)
     table["task"] = table.task.map(TASKS)
-    table["both_converged"] = table.first_converged & table.repeat_converged
-    table = table[["variant", "task", "train_rows", "validation_rows", "stability_ari",
-                   "both_converged", "semantic_ok"]].rename(columns={
-        "variant": "Вариант", "task": "Задача", "train_rows": "Обучение, окон",
-        "validation_rows": "Валидация, окон", "stability_ari": "ARI двух запусков",
-        "both_converged": "Оба запуска сошлись", "semantic_ok": "Смысл исходных групп установлен",
-    })
-    display(table.style.format({"ARI двух запусков": "{:.3f}"}))
-    notes = result.loc[result.warnings.str.len().gt(0), ["variant", "task", "warnings"]].copy()
-    if not notes.empty:
-        notes["variant"] = notes.variant.map(VARIANTS)
-        notes["task"] = notes.task.map(TASKS)
-        display(notes.rename(columns={"variant": "Вариант", "task": "Задача", "warnings": "Замечания"}))
-
-
-def plot_common_stability(result):
-    import matplotlib.pyplot as plt
-    variants = ["price_news_control", "extended_news_control", "extended_news"]
-    names = ["Только цены", "+ дополнительные признаки", "+ дополнительные признаки и новости"]
-    colors = ["#7DD3FC", "#2563EB", "#8B5CF6"]
-    common = result.loc[result.variant.isin(variants)]
-    minimum = float(common.stability_ari.min())
-    left = min(0.0, minimum - 0.05)
-    fig, axes = plt.subplots(1, 2, figsize=(13, 4.5), layout="constrained", sharex=True)
-    for kind, ax in zip(TASKS, axes):
-        data = common.loc[common.task.eq(kind)].set_index("variant").reindex(variants)
-        values = data.stability_ari.to_numpy(dtype=float)
-        ax.barh(np.arange(3), values, color=colors)
-        for i, value in enumerate(values):
-            if np.isfinite(value):
-                ax.annotate(f"{value:.3f}", (value, i), xytext=(5, 0),
-                            textcoords="offset points", va="center")
-        ax.set(yticks=np.arange(3), yticklabels=names, xlabel="ARI двух запусков",
-               xlim=(left, 1.16), title=TASKS[kind])
-        ax.invert_yaxis()
-        ax.axvline(0, color="#94A3B8", linewidth=.7)
-        ax.grid(axis="y", visible=False)
-    fig.suptitle("Устойчивость к случайному старту на одинаковых валидационных окнах 2023 года")
-    return fig
+    table = table[["variant", "task", "ari_mean", "ari_std", "ari_min"]].rename(columns={
+        "variant": "Вариант", "task": "Задача", "ari_mean": "ARI: среднее",
+        "ari_std": "ARI: стандартное отклонение", "ari_min": "ARI: минимум"})
+    display(table.style.format({c: "{:.4f}" for c in table if c.startswith("ARI:")}))
+    # Детальные предупреждения сохраняются в extended_stability_runs, без вывода всех повторов.
+    problem = result.loc[result.converged_runs.lt(result.n_runs), ["variant", "task", "converged_runs", "n_runs"]]
+    if not problem.empty:
+        display(problem.rename(columns={"variant": "Несходимость: вариант", "task": "Задача",
+                                        "converged_runs": "Сошлось", "n_runs": "Всего"}))
