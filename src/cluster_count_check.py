@@ -9,6 +9,7 @@ import pandas as pd
 import clustering as ml
 from analysis_data import timed, write_json
 from stability_ensemble import evaluate
+from volatility_group_stability import GroupCollector, save_summary
 
 TASK_NAMES = {"trend": "Тренды", "vol": "Волатильность"}
 
@@ -32,9 +33,10 @@ def compare_cluster_counts(train, validation, selected, config, run_dir, n_runs=
             x_validation = artifact["transform"].transform(validation)
             for k in (2, 3, 4, 5):
                 template = clone(artifact["model"]).set_params(n_components=k)
+                collector = GroupCollector(train, validation, x_train, config) if kind == "vol" and k == 3 else None
                 with timed("Проверка числа групп и ансамбля стартов", folder, task=kind, groups=k):
                     summary, runs, pairs, first, labels = evaluate(
-                        template, x_train, x_validation, config, n_runs)
+                        template, x_train, x_validation, config, n_runs, on_run=collector)
                     represented = len(np.unique(labels[indices]))
                     silhouette = (float(silhouette_score(x_validation[indices], labels[indices]))
                                   if represented == k else float("nan"))
@@ -52,6 +54,8 @@ def compare_cluster_counts(train, validation, selected, config, run_dir, n_runs=
                 all_pairs.append(pairs.assign(task=kind, k=k))
                 if k in (2, 3):
                     candidates[kind, k] = first
+                if collector is not None:
+                    save_summary(collector.rows, run_dir)
             del x_train, x_validation
         comparison = pd.DataFrame(rows)
         runs = pd.concat(all_runs, ignore_index=True)

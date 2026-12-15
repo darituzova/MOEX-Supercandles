@@ -31,7 +31,7 @@ def pairwise_summary(labels, seeds):
                 ari_min=float(scores.min())), pairs
 
 
-def evaluate(model, x_train, x_validation, config, n_runs=20):
+def evaluate(model, x_train, x_validation, config, n_runs=20, on_run=None):
     """Каждый запуск — новая копия модели; входная модель и преобразования не меняются."""
     from sklearn.base import clone
 
@@ -45,6 +45,8 @@ def evaluate(model, x_train, x_validation, config, n_runs=20):
         candidate, notes = ml._fit(candidate, x_train, config)
         seconds = perf_counter() - started
         predicted = np.asarray(ml._predict(candidate, x_validation, config.threads), dtype=np.int64)
+        if on_run is not None:
+            on_run(candidate, predicted, seed)
         sizes = np.bincount(predicted, minlength=int(candidate.n_components))
         labels.append(predicted)
         rows.append(dict(seed=seed, converged=bool(candidate.converged_), fit_seconds=seconds,
